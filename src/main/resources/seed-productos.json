@@ -1,0 +1,216 @@
+{
+  "categorias": [
+    "Aventura",
+    "Plataforma",
+    "Sandbox",
+    "Battle Royale",
+    "Shooter",
+    "Misterio",
+    "RPG",
+    "Simulación",
+    "Deportes",
+    "Lucha"
+  ],
+  "productos": [
+    {
+      "codigo": "GZ1001",
+      "nombre": "The Legend of Zelda",
+      "descripcion": "Juego de acción y aventura con mundo abierto.",
+      "precio": 6999,
+      "precioOferta": 5999,
+      "stock": 19,
+      "stockCritico": 5,
+      "categoria": "Aventura"
+    },
+    {
+      "codigo": "GZ1002",
+      "nombre": "Super Mario Odyssey",
+      "descripcion": "Aventura de plataformas 3D en varios mundos.",
+      "precio": 5999,
+      "precioOferta": 4999,
+      "stock": 17,
+      "stockCritico": 5,
+      "categoria": "Plataforma"
+    },
+    {
+      "codigo": "GZ1003",
+      "nombre": "Minecraft",
+      "descripcion": "Juego de construcción y aventuras en mundo abierto.",
+      "precio": 2999,
+      "precioOferta": 2695,
+      "stock": 13,
+      "stockCritico": 5,
+      "categoria": "Sandbox"
+    },
+    {
+      "codigo": "GZ1004",
+      "nombre": "Fortnite",
+      "descripcion": "Juego multijugador masivo en línea de supervivencia.",
+      "precio": 0,
+      "precioOferta": null,
+      "stock": 10,
+      "stockCritico": 5,
+      "categoria": "Battle Royale"
+    },
+    {
+      "codigo": "GZ1005",
+      "nombre": "Overwatch",
+      "descripcion": "Juego de disparos multijugador en equipo.",
+      "precio": 2999,
+      "precioOferta": 1999,
+      "stock": 18,
+      "stockCritico": 5,
+      "categoria": "Shooter"
+    },
+    {
+      "codigo": "GZ1006",
+      "nombre": "Red Dead Redemption 2",
+      "descripcion": "Juego de acción y aventuras en el lejano oeste.",
+      "precio": 6999,
+      "precioOferta": 5999,
+      "stock": 20,
+      "stockCritico": 5,
+      "categoria": "Aventura"
+    },
+    {
+      "codigo": "GZ1007",
+      "nombre": "Among Us",
+      "descripcion": "Juego multijugador de deducción social.",
+      "precio": 699,
+      "precioOferta": 499,
+      "stock": 30,
+      "stockCritico": 5,
+      "categoria": "Misterio"
+    },
+    {
+      "codigo": "GZ1008",
+      "nombre": "The Witcher 3",
+      "descripcion": "Juego de rol de acción en un mundo abierto.",
+      "precio": 4999,
+      "precioOferta": 3999,
+      "stock": 12,
+      "stockCritico": 5,
+      "categoria": "RPG"
+    },
+    {
+      "codigo": "GZ1009",
+      "nombre": "Animal Crossing",
+      "descripcion": "Juego de simulación de vida en una isla.",
+      "precio": 6999,
+      "precioOferta": 5999,
+      "stock": 7,
+      "stockCritico": 5,
+      "categoria": "Simulación"
+    },
+    {
+      "codigo": "GZ1010",
+      "nombre": "Call of Duty: Warzone",
+      "descripcion": "Juego de disparos y estrategia multijugador.",
+      "precio": 0,
+      "precioOferta": null,
+      "stock": 5,
+      "stockCritico": 5,
+      "categoria": "Shooter"
+    },
+    {
+      "codigo": "GZ1011",
+      "nombre": "Hollow Knight",
+      "descripcion": "Juego de plataformas y aventuras en 2D.",
+      "precio": 1999,
+      "precioOferta": 1499,
+      "stock": 24,
+      "stockCritico": 5,
+      "categoria": "Plataforma"
+    },
+    {
+      "codigo": "GZ1012",
+      "nombre": "Dark Souls III",
+      "descripcion": "Juego de rol de acción en un entorno oscuro.",
+      "precio": 6999,
+      "precioOferta": 5999,
+      "stock": 14,
+      "stockCritico": 5,
+      "categoria": "RPG"
+    },
+    {
+      "codigo": "GZ1013",
+      "nombre": "FIFA 21",
+      "descripcion": "Simulador de fútbol con modos de juego realistas.",
+      "precio": 5999,
+      "precioOferta": 4999,
+      "stock": 2,
+      "stockCritico": 5,
+      "categoria": "Deportes"
+    },
+    {
+      "codigo": "GZ1014",
+      "nombre": "Mortal Kombat 11",
+      "descripcion": "Juego de lucha con gráficos avanzados.",
+      "precio": 6999,
+      "precioOferta": 5999,
+      "stock": 10,
+      "stockCritico": 5,
+      "categoria": "Lucha"
+    },
+    {
+      "codigo": "GZ1015",
+      "nombre": "The Sims 4",
+      "descripcion": "Juego de simulación de vida con creación de personajes.",
+      "precio": 4999,
+      "precioOferta": 3999,
+      "stock": 12,
+      "stockCritico": 5,
+      "categoria": "Simulación"
+    },
+    {
+      "codigo": "GZ1016",
+      "nombre": "Assassin's Creed Valhalla",
+      "descripcion": "Juego de acción y aventuras ambientado en la era vikinga.",
+      "precio": 6999,
+      "precioOferta": 5999,
+      "stock": 100,
+      "stockCritico": 5,
+      "categoria": "Aventura"
+    },
+    {
+      "codigo": "GZ1017",
+      "nombre": "Cuphead",
+      "descripcion": "Juego de plataformas inspirado en dibujos animados.",
+      "precio": 2999,
+      "precioOferta": 1999,
+      "stock": 3,
+      "stockCritico": 5,
+      "categoria": "Plataforma"
+    },
+    {
+      "codigo": "GZ1018",
+      "nombre": "Star Wars Jedi: Fallen Order",
+      "descripcion": "Juego de acción y aventuras en el universo Star Wars.",
+      "precio": 4999,
+      "precioOferta": 3999,
+      "stock": 12,
+      "stockCritico": 5,
+      "categoria": "Aventura"
+    },
+    {
+      "codigo": "GZ1019",
+      "nombre": "Ghost of Tsushima",
+      "descripcion": "Juego de acción y aventuras ambientado en el Japón feudal.",
+      "precio": 6999,
+      "precioOferta": 5999,
+      "stock": 10,
+      "stockCritico": 5,
+      "categoria": "Aventura"
+    },
+    {
+      "codigo": "GZ1020",
+      "nombre": "Cyberpunk 2077",
+      "descripcion": "Juego de rol y acción en un futuro distópico.",
+      "precio": 6999,
+      "precioOferta": 5999,
+      "stock": 5,
+      "stockCritico": 5,
+      "categoria": "RPG"
+    }
+  ]
+}
