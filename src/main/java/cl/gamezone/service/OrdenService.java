@@ -20,8 +20,11 @@ public class OrdenService {
     private final ProductoRepository productos;
     private final UsuarioService usuarios;
     private final PagoService pagos;
+    private final org.springframework.context.ApplicationEventPublisher eventos;
 
-    public OrdenService(OrdenRepository ordenes, ProductoRepository productos, UsuarioService usuarios, PagoService pagos) {
+    public OrdenService(OrdenRepository ordenes, ProductoRepository productos, UsuarioService usuarios, PagoService pagos,
+                        org.springframework.context.ApplicationEventPublisher eventos) {
+        this.eventos = eventos;
         this.ordenes = ordenes;
         this.productos = productos;
         this.usuarios = usuarios;
@@ -54,7 +57,9 @@ public class OrdenService {
         PagoService.Resultado pago = pagos.procesar(r.pago(), o.getTotal());
         o.setMetodoPago(pago.metodo());
         o.setReferenciaPago(pago.referencia());
-        return OrdenResponse.de(ordenes.save(o));
+        OrdenResponse resp = OrdenResponse.de(ordenes.save(o));
+        eventos.publishEvent(new CorreoEventos.CompraPagada(resp)); // boleta por correo (tras el commit)
+        return resp;
     }
 
     /** Checkout con Webpay Plus: crea la orden PENDIENTE reservando el stock; se paga al volver de Webpay. */
@@ -117,7 +122,9 @@ public class OrdenService {
         Orden o = buscar(id);
         o.setEstado(EstadoOrden.PAGADA);
         o.setCodigoAutorizacion(codigoAutorizacion);
-        return OrdenResponse.de(ordenes.save(o));
+        OrdenResponse resp = OrdenResponse.de(ordenes.save(o));
+        eventos.publishEvent(new CorreoEventos.CompraPagada(resp)); // boleta por correo (tras el commit)
+        return resp;
     }
 
     /**

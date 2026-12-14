@@ -17,8 +17,10 @@ public class UsuarioService {
     private final UsuarioRepository repo;
     private final OrdenRepository ordenes;
     private final PasswordEncoder encoder;
+    private final org.springframework.context.ApplicationEventPublisher eventos;
 
-    public UsuarioService(UsuarioRepository repo, OrdenRepository ordenes, PasswordEncoder encoder) {
+    public UsuarioService(UsuarioRepository repo, OrdenRepository ordenes, PasswordEncoder encoder, org.springframework.context.ApplicationEventPublisher eventos) {
+        this.eventos = eventos;
         this.repo = repo;
         this.ordenes = ordenes;
         this.encoder = encoder;
@@ -44,7 +46,9 @@ public class UsuarioService {
     public Usuario registrar(RegistroRequest r) {
         UsuarioRequest req = new UsuarioRequest(r.run(), r.nombre(), r.apellidos(), r.correo(), r.password(),
                 r.fechaNacimiento(), Rol.CLIENTE, r.region(), r.comuna(), r.direccion());
-        return crear(req);
+        Usuario nuevo = crear(req);
+        eventos.publishEvent(new CorreoEventos.UsuarioRegistrado(nuevo.getNombre(), nuevo.getCorreo()));
+        return nuevo;
     }
 
     /** Crea un CLIENTE a partir de una cuenta de Google. RUN y dirección quedan por completar. */
@@ -64,7 +68,9 @@ public class UsuarioService {
         u.setRegion("Región Metropolitana de Santiago");
         u.setComuna("Santiago");
         u.setDireccion("Por completar");
-        return repo.save(u);
+        u = repo.save(u);
+        eventos.publishEvent(new CorreoEventos.UsuarioRegistrado(u.getNombre(), u.getCorreo()));
+        return u;
     }
 
     @Transactional

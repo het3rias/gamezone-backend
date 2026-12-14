@@ -25,3 +25,13 @@ mvn test             # 54 pruebas (unitarias e integración con H2)
 
 ## Cuentas de prueba (clave `1234`)
 admin@duoc.cl (ADMIN) · vendedor@duoc.cl (VENDEDOR) · cliente@gmail.com (CLIENTE)
+
+## Correos de bienvenida y boleta
+Se envían con Spring Mail (SMTP) al crear una cuenta y al confirmarse un pago (Webpay Plus o simulado). Sin `MAIL_USER` no se envía nada (solo un aviso en el log) y todo lo demás funciona igual.
+En PowerShell, antes de iniciar el backend (con Gmail, usando una *contraseña de aplicación* de 16 letras: Cuenta de Google › Seguridad › Verificación en dos pasos › Contraseñas de aplicaciones):
+```
+$env:MAIL_USER="tucuenta@gmail.com"
+$env:MAIL_PASSWORD="abcdefghijklmnop"
+mvn spring-boot:run
+```
+Variables opcionales: `MAIL_HOST` (por defecto `smtp.gmail.com`), `MAIL_PORT` (587) y `MAIL_FROM`.
