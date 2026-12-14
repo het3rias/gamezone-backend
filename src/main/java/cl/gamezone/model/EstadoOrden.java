@@ -1,3 +1,3 @@
 package cl.gamezone.model;
 
-public enum EstadoOrden { PENDIENTE, PAGADA, ENVIADA, ENTREGADA, CANCELADA }
+public enum EstadoOrden { PENDIENTE, PAGADA, ENVIADA, ENTREGADA, CANCELADA, RECHAZADA, EXPIRADA }

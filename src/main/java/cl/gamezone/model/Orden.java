@@ -23,6 +23,17 @@ public class Orden {
     private String region;
     @Column(nullable = false)
     private String comuna;
+    @Column(length = 40)
+    private String metodoPago;
+    @Column(length = 40)
+    private String referenciaPago;
+    // Datos del pago con Webpay Plus
+    @Column(length = 100, unique = true)
+    private String tokenWebpay;        // token que entrega Transbank al crear la transacción
+    @Column(length = 26)
+    private String ordenCompra;       // orden de compra enviada a Transbank (GZ-<id>)
+    @Column(length = 20)
+    private String codigoAutorizacion; // código de autorización del banco cuando el pago se aprueba
     @ManyToOne(optional = false, fetch = FetchType.EAGER)
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
@@ -43,6 +54,16 @@ public class Orden {
     public void setRegion(String region) { this.region = region; }
     public String getComuna() { return comuna; }
     public void setComuna(String comuna) { this.comuna = comuna; }
+    public String getMetodoPago() { return metodoPago; }
+    public void setMetodoPago(String metodoPago) { this.metodoPago = metodoPago; }
+    public String getReferenciaPago() { return referenciaPago; }
+    public void setReferenciaPago(String referenciaPago) { this.referenciaPago = referenciaPago; }
+    public String getTokenWebpay() { return tokenWebpay; }
+    public void setTokenWebpay(String tokenWebpay) { this.tokenWebpay = tokenWebpay; }
+    public String getOrdenCompra() { return ordenCompra; }
+    public void setOrdenCompra(String ordenCompra) { this.ordenCompra = ordenCompra; }
+    public String getCodigoAutorizacion() { return codigoAutorizacion; }
+    public void setCodigoAutorizacion(String codigoAutorizacion) { this.codigoAutorizacion = codigoAutorizacion; }
     public Usuario getUsuario() { return usuario; }
     public void setUsuario(Usuario usuario) { this.usuario = usuario; }
     public List<DetalleOrden> getDetalles() { return detalles; }
