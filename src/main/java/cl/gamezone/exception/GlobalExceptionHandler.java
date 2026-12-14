@@ -34,6 +34,11 @@ public class GlobalExceptionHandler {
         return respuesta(HttpStatus.CONFLICT, e.getMessage(), null);
     }
 
+    @ExceptionHandler(PagoRechazadoException.class)
+    public ResponseEntity<Map<String, Object>> pagoRechazado(PagoRechazadoException e) {
+        return respuesta(HttpStatus.PAYMENT_REQUIRED, e.getMessage(), null);
+    }
+
     @ExceptionHandler(BadRequestException.class)
     public ResponseEntity<Map<String, Object>> solicitudInvalida(BadRequestException e) {
         return respuesta(HttpStatus.BAD_REQUEST, e.getMessage(), null);
@@ -53,7 +58,9 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<Map<String, Object>> credenciales(BadCredentialsException e) {
-        return respuesta(HttpStatus.UNAUTHORIZED, "Correo o contraseña incorrectos.", null);
+        String m = e.getMessage();
+        boolean generico = m == null || m.startsWith("Credenciales") || m.startsWith("Bad credentials");
+        return respuesta(HttpStatus.UNAUTHORIZED, generico ? "Correo o contraseña incorrectos." : m, null);
     }
 
     @ExceptionHandler(AccessDeniedException.class)

@@ -11,6 +11,10 @@ public class ApiExceptions {
         public ConflictException(String m) { super(m); }
     }
 
+    public static class PagoRechazadoException extends RuntimeException {
+        public PagoRechazadoException(String m) { super(m); }
+    }
+
     public static class BadRequestException extends RuntimeException {
         public BadRequestException(String m) { super(m); }
     }
