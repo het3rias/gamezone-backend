@@ -54,6 +54,7 @@ public class DataSeeder implements CommandLineRunner {
             p.setPrecioOferta(n.get("precioOferta").isNull() ? null : BigDecimal.valueOf(n.get("precioOferta").asLong()));
             p.setStock(n.get("stock").asInt());
             p.setStockCritico(n.get("stockCritico").asInt());
+            if (n.hasNonNull("imagen")) p.setImagen(n.get("imagen").asText());
             p.setCategoria(porNombre.get(n.get("categoria").asText()));
             productos.save(p);
         }

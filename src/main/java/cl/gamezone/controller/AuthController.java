@@ -35,6 +35,12 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.CREATED).body(auth.registro(r));
     }
 
+    @PostMapping("/google")
+    @Operation(summary = "Iniciar sesión con Google", description = "Recibe el ID token de Google Identity Services, lo valida y entrega los tokens JWT de GameZone. Crea la cuenta CLIENTE si no existe.")
+    public AuthResponse google(@Valid @RequestBody GoogleRequest r) {
+        return auth.loginGoogle(r.credential());
+    }
+
     @PostMapping("/refresh")
     @Operation(summary = "Renovar tokens", description = "Recibe un refresh token válido y entrega un nuevo par de tokens.")
     public AuthResponse refresh(@Valid @RequestBody RefreshRequest r) {

@@ -20,7 +20,8 @@
       "precioOferta": 5999,
       "stock": 19,
       "stockCritico": 5,
-      "categoria": "Aventura"
+      "categoria": "Aventura",
+      "imagen": "/juegos/GZ1001.jpg"
     },
     {
       "codigo": "GZ1002",
@@ -30,7 +31,8 @@
       "precioOferta": 4999,
       "stock": 17,
       "stockCritico": 5,
-      "categoria": "Plataforma"
+      "categoria": "Plataforma",
+      "imagen": "/juegos/GZ1002.jpg"
     },
     {
       "codigo": "GZ1003",
@@ -40,7 +42,8 @@
       "precioOferta": 2695,
       "stock": 13,
       "stockCritico": 5,
-      "categoria": "Sandbox"
+      "categoria": "Sandbox",
+      "imagen": "/juegos/GZ1003.jpg"
     },
     {
       "codigo": "GZ1004",
@@ -50,7 +53,8 @@
       "precioOferta": null,
       "stock": 10,
       "stockCritico": 5,
-      "categoria": "Battle Royale"
+      "categoria": "Battle Royale",
+      "imagen": "/juegos/GZ1004.jpg"
     },
     {
       "codigo": "GZ1005",
@@ -60,7 +64,8 @@
       "precioOferta": 1999,
       "stock": 18,
       "stockCritico": 5,
-      "categoria": "Shooter"
+      "categoria": "Shooter",
+      "imagen": "/juegos/GZ1005.jpg"
     },
     {
       "codigo": "GZ1006",
@@ -70,7 +75,8 @@
       "precioOferta": 5999,
       "stock": 20,
       "stockCritico": 5,
-      "categoria": "Aventura"
+      "categoria": "Aventura",
+      "imagen": "/juegos/GZ1006.jpg"
     },
     {
       "codigo": "GZ1007",
@@ -80,7 +86,8 @@
       "precioOferta": 499,
       "stock": 30,
       "stockCritico": 5,
-      "categoria": "Misterio"
+      "categoria": "Misterio",
+      "imagen": "/juegos/GZ1007.jpg"
     },
     {
       "codigo": "GZ1008",
@@ -90,7 +97,8 @@
       "precioOferta": 3999,
       "stock": 12,
       "stockCritico": 5,
-      "categoria": "RPG"
+      "categoria": "RPG",
+      "imagen": "/juegos/GZ1008.jpg"
     },
     {
       "codigo": "GZ1009",
@@ -100,7 +108,8 @@
       "precioOferta": 5999,
       "stock": 7,
       "stockCritico": 5,
-      "categoria": "Simulación"
+      "categoria": "Simulación",
+      "imagen": "/juegos/GZ1009.jpg"
     },
     {
       "codigo": "GZ1010",
@@ -110,7 +119,8 @@
       "precioOferta": null,
       "stock": 5,
       "stockCritico": 5,
-      "categoria": "Shooter"
+      "categoria": "Shooter",
+      "imagen": "/juegos/GZ1010.jpg"
     },
     {
       "codigo": "GZ1011",
@@ -120,7 +130,8 @@
       "precioOferta": 1499,
       "stock": 24,
       "stockCritico": 5,
-      "categoria": "Plataforma"
+      "categoria": "Plataforma",
+      "imagen": "/juegos/GZ1011.jpg"
     },
     {
       "codigo": "GZ1012",
@@ -130,7 +141,8 @@
       "precioOferta": 5999,
       "stock": 14,
       "stockCritico": 5,
-      "categoria": "RPG"
+      "categoria": "RPG",
+      "imagen": "/juegos/GZ1012.jpg"
     },
     {
       "codigo": "GZ1013",
@@ -140,7 +152,8 @@
       "precioOferta": 4999,
       "stock": 2,
       "stockCritico": 5,
-      "categoria": "Deportes"
+      "categoria": "Deportes",
+      "imagen": "/juegos/GZ1013.jpg"
     },
     {
       "codigo": "GZ1014",
@@ -150,7 +163,8 @@
       "precioOferta": 5999,
       "stock": 10,
       "stockCritico": 5,
-      "categoria": "Lucha"
+      "categoria": "Lucha",
+      "imagen": "/juegos/GZ1014.jpg"
     },
     {
       "codigo": "GZ1015",
@@ -160,7 +174,8 @@
       "precioOferta": 3999,
       "stock": 12,
       "stockCritico": 5,
-      "categoria": "Simulación"
+      "categoria": "Simulación",
+      "imagen": "/juegos/GZ1015.jpg"
     },
     {
       "codigo": "GZ1016",
@@ -170,7 +185,8 @@
       "precioOferta": 5999,
       "stock": 100,
       "stockCritico": 5,
-      "categoria": "Aventura"
+      "categoria": "Aventura",
+      "imagen": "/juegos/GZ1016.jpg"
     },
     {
       "codigo": "GZ1017",
@@ -180,7 +196,8 @@
       "precioOferta": 1999,
       "stock": 3,
       "stockCritico": 5,
-      "categoria": "Plataforma"
+      "categoria": "Plataforma",
+      "imagen": "/juegos/GZ1017.jpg"
     },
     {
       "codigo": "GZ1018",
@@ -190,7 +207,8 @@
       "precioOferta": 3999,
       "stock": 12,
       "stockCritico": 5,
-      "categoria": "Aventura"
+      "categoria": "Aventura",
+      "imagen": "/juegos/GZ1018.jpg"
     },
     {
       "codigo": "GZ1019",
@@ -200,7 +218,8 @@
       "precioOferta": 5999,
       "stock": 10,
       "stockCritico": 5,
-      "categoria": "Aventura"
+      "categoria": "Aventura",
+      "imagen": "/juegos/GZ1019.jpg"
     },
     {
       "codigo": "GZ1020",
@@ -210,7 +229,8 @@
       "precioOferta": 5999,
       "stock": 5,
       "stockCritico": 5,
-      "categoria": "RPG"
+      "categoria": "RPG",
+      "imagen": "/juegos/GZ1020.jpg"
     }
   ]
 }

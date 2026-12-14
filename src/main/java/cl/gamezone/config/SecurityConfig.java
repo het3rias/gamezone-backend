@@ -43,9 +43,13 @@ public class SecurityConfig {
             .authorizeHttpRequests(a -> a
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers(API + "/auth/login", API + "/auth/registro", API + "/auth/refresh").permitAll()
+                .requestMatchers(API + "/auth/login", API + "/auth/registro", API + "/auth/refresh", API + "/auth/google").permitAll()
                 .requestMatchers(HttpMethod.GET, API + "/productos/**", API + "/categorias/**").permitAll()
                 .requestMatchers(HttpMethod.POST, API + "/contacto").permitAll()
+                // Webpay: el retorno lo visita el navegador del cliente y el resultado se consulta por token (largo e inadivinable).
+                // Iniciar el pago sí exige sesión.
+                .requestMatchers(API + "/pagos/webpay/retorno").permitAll()
+                .requestMatchers(HttpMethod.GET, API + "/pagos/webpay/resultado").permitAll()
                 .requestMatchers(API + "/contacto/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.POST, API + "/productos/**", API + "/categorias/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, API + "/productos/**", API + "/categorias/**").hasRole("ADMIN")

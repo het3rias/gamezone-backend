@@ -47,6 +47,26 @@ public class UsuarioService {
         return crear(req);
     }
 
+    /** Crea un CLIENTE a partir de una cuenta de Google. RUN y dirección quedan por completar. */
+    @Transactional
+    public Usuario crearDesdeGoogle(GoogleTokenVerifier.GoogleInfo info) {
+        Usuario u = new Usuario();
+        String run;
+        do {
+            run = "G" + String.format("%08d", java.util.concurrent.ThreadLocalRandom.current().nextInt(100_000_000));
+        } while (repo.existsByRun(run));
+        u.setRun(run);
+        u.setNombre(info.nombre().length() > 50 ? info.nombre().substring(0, 50) : info.nombre());
+        u.setApellidos(info.apellidos().length() > 100 ? info.apellidos().substring(0, 100) : info.apellidos());
+        u.setCorreo(info.correo().toLowerCase());
+        u.setPassword(encoder.encode(java.util.UUID.randomUUID().toString()));
+        u.setRol(Rol.CLIENTE);
+        u.setRegion("Región Metropolitana de Santiago");
+        u.setComuna("Santiago");
+        u.setDireccion("Por completar");
+        return repo.save(u);
+    }
+
     @Transactional
     public Usuario crear(UsuarioRequest r) {
         if (r.password() == null || r.password().isBlank()) throw new BadRequestException("La contraseña es obligatoria");

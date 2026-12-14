@@ -89,11 +89,26 @@ public class Dtos {
             @NotNull(message = "El producto es obligatorio") Long productoId,
             @NotNull(message = "La cantidad es obligatoria") @Min(value = 1, message = "La cantidad mínima es 1") Integer cantidad) {}
 
+    /** Datos de pago. metodo = TARJETA o SIMULADO. Si se omite, se usa el pago simulado aprobado. */
+    public record PagoRequest(
+            @Pattern(regexp = "(?i)^(TARJETA|SIMULADO)$", message = "El método de pago debe ser TARJETA o SIMULADO") String metodo,
+            @Pattern(regexp = "(?i)^(APROBADO|RECHAZADO)$", message = "El resultado simulado debe ser APROBADO o RECHAZADO") String resultadoSimulado,
+            @Size(max = 25, message = "El número de tarjeta es demasiado largo") String numeroTarjeta,
+            @Size(max = 60, message = "El titular admite máximo 60 caracteres") String titular,
+            @Size(max = 5, message = "El vencimiento debe tener formato MM/AA") String vencimiento,
+            @Size(max = 4, message = "El CVV debe tener 3 o 4 dígitos") String cvv) {}
+
+    /** Respuesta de "iniciar pago con Webpay": el frontend envía al cliente a url con un formulario POST que lleva token_ws. */
+    public record IniciarPagoResponse(Long idOrden, String url, String token) {}
+
+    public record GoogleRequest(@NotBlank(message = "La credencial de Google es obligatoria") String credential) {}
+
     public record OrdenRequest(
             @NotBlank(message = "La dirección es obligatoria") @Size(max = 300, message = "La dirección admite máximo 300 caracteres") String direccion,
             @NotBlank(message = "La región es obligatoria") String region,
             @NotBlank(message = "La comuna es obligatoria") String comuna,
-            @NotEmpty(message = "La orden debe tener al menos un producto") List<@Valid ItemRequest> items) {}
+            @NotEmpty(message = "La orden debe tener al menos un producto") List<@Valid ItemRequest> items,
+            @Valid PagoRequest pago) {}
 
     public record EstadoRequest(@NotNull(message = "El estado es obligatorio") EstadoOrden estado) {}
 
@@ -102,12 +117,14 @@ public class Dtos {
     public record DetalleResponse(Long productoId, String nombre, Integer cantidad, BigDecimal precioUnitario, BigDecimal subtotal) {}
 
     public record OrdenResponse(Long id, LocalDateTime fecha, EstadoOrden estado, BigDecimal total, String direccion,
-                                String region, String comuna, UsuarioResumen usuario, List<DetalleResponse> detalles) {
+                                String region, String comuna, UsuarioResumen usuario, List<DetalleResponse> detalles,
+                                String metodoPago, String referenciaPago, String ordenCompra, String codigoAutorizacion) {
         public static OrdenResponse de(Orden o) {
             return new OrdenResponse(o.getId(), o.getFecha(), o.getEstado(), o.getTotal(), o.getDireccion(), o.getRegion(), o.getComuna(),
                     new UsuarioResumen(o.getUsuario().getId(), o.getUsuario().getNombre() + " " + o.getUsuario().getApellidos(), o.getUsuario().getCorreo()),
                     o.getDetalles().stream().map(d -> new DetalleResponse(d.getProducto().getId(), d.getProducto().getNombre(),
-                            d.getCantidad(), d.getPrecioUnitario(), d.subtotal())).toList());
+                            d.getCantidad(), d.getPrecioUnitario(), d.subtotal())).toList(),
+                    o.getMetodoPago(), o.getReferenciaPago(), o.getOrdenCompra(), o.getCodigoAutorizacion());
         }
     }
 

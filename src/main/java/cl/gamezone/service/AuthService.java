@@ -16,8 +16,11 @@ public class AuthService {
     private final UsuarioService usuarioService;
     private final PasswordEncoder encoder;
     private final JwtService jwt;
+    private final GoogleTokenVerifier google;
 
-    public AuthService(UsuarioRepository usuarios, UsuarioService usuarioService, PasswordEncoder encoder, JwtService jwt) {
+    public AuthService(UsuarioRepository usuarios, UsuarioService usuarioService, PasswordEncoder encoder, JwtService jwt,
+                       GoogleTokenVerifier google) {
+        this.google = google;
         this.usuarios = usuarios;
         this.usuarioService = usuarioService;
         this.encoder = encoder;
@@ -33,6 +36,18 @@ public class AuthService {
 
     public AuthResponse registro(RegistroRequest r) {
         return respuesta(usuarioService.registrar(r));
+    }
+
+    /**
+     * Inicio de sesión con Google: valida el ID token y entra a la cuenta con ese correo.
+     * Si no existe, se crea un CLIENTE con datos por completar (RUN y dirección se piden en el checkout/perfil).
+     */
+    public AuthResponse loginGoogle(String credential) {
+        var info = google.verificar(credential);
+        if (!info.correo().matches(cl.gamezone.dto.Dtos.REGEX_CORREO))
+            throw new BadRequestException(cl.gamezone.dto.Dtos.MSG_CORREO);
+        Usuario u = usuarios.findByCorreoIgnoreCase(info.correo()).orElseGet(() -> usuarioService.crearDesdeGoogle(info));
+        return respuesta(u);
     }
 
     /** Renueva la sesión: valida el refresh token y emite un nuevo par de tokens. */
